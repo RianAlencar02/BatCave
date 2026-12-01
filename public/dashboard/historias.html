@@ -24,34 +24,18 @@
                 <a class="opcaoNavBar opcaoSelecionada" href="./historias.html">Histórias</a>
                 <a class="opcaoNavBar" href="./personagens.html">Personagens</a>
             </nav>
-           <button id="botaoSairDashboard" class="opcaoSair">Sair</button>
+            <button id="botaoSairDashboard" class="opcaoSair">Sair</button>
         </div>
         <div id="telaHistorias" class="conteudoDashboard">
             <div class="cardTela">
                 <h1 class="tituloTela">Histórias</h1>
                 <div class="cardLista">
-                    <div class="barraAcoes">
-                            <!-- <a class="botaoNovo" href="#">+ Nova história</a> -->
-                        <div class="grupoFiltros">
-                            <input class="campoBusca" type="text" placeholder="Buscar por nome...">
-                            <select class="selectFiltro">
-                                <option>Todos os tipos</option>
-                                <option>Filme</option>
-                                <option>Quadrinhos</option>
-                                <option>Jogos</option>
-                            </select>
-                            <select class="selectFiltro">
-                                <option>Mais recentes</option>
-                                <option>Mais antigos</option>
-                            </select>
-                        </div>
-                    </div>
                     <div id="listaHistorias" class="tabelaListagem listaHistorias">
                         <div class="linhaCabecalho">
                             <div class="celula colNome">Nome</div>
                             <div class="celula colTipo">Tipo</div>
                             <div class="celula colNota">Nota</div>
-                            <div class="celula colDetalhes">Detalhes</div>
+                            <div class="celula colDetalhes">Favoritados</div>
                         </div>
 
                     </div>
@@ -59,7 +43,7 @@
             </div>
         </div>
     </div>
-            <script src="../js/dashboard.js"></script>
+    <script src="../js/dashboard.js"></script>
 
 </body>
 

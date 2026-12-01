@@ -90,7 +90,9 @@ function puxarInformacoesUsuario(idUsuario) {
     (SELECT COUNT(*) FROM historiasFavoritadas WHERE fkUsuario = u.idUsuario)
     ) AS qntFavoritos,
     (SELECT COUNT(*) FROM avaliacaoHistoria WHERE fkUsuario = u.idUsuario) AS qntHistoriasAvaliadas,
-    (SELECT COUNT(*) FROM tentativa WHERE fkUsuario = u.idUsuario) AS qntQuizesConcluidos
+    (SELECT COUNT(*) FROM tentativa WHERE fkUsuario = u.idUsuario) AS qntQuizesConcluidos,
+    IFNULL((SELECT CONCAT(SUM(pontuacao), '/', (COUNT(*) * 5)) FROM tentativa WHERE fkUsuario = u.idUsuario), 0) AS acertosTotais,
+    (SELECT SUM(pontuacao) / (COUNT(*) * 5) * 100 FROM tentativa WHERE fkUsuario = u.idUsuario) AS porcentagemAcerto
 FROM usuario u
 WHERE u.idUsuario = ${idUsuario};`;
   console.log("Executando a query de pegar todas as informações: \n" + querySQL);
@@ -173,7 +175,7 @@ function contarUsuarios(){
 }
 
 function selecionarTodosUsuarios(){
-    let querySQL = `SELECT * FROM usuario WHERE cargoUsuario = "comum";`
+    let querySQL = `SELECT u.*, DATE_FORMAT(u.dataCriacao, '%d/%m/%Y %H:%i:%s') AS dataHoraCriacao FROM usuario AS u WHERE cargoUsuario = "comum" ORDER BY dataHoraCriacao DESC;`
   return database.executar(querySQL);
 }
 

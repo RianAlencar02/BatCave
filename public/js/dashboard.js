@@ -130,6 +130,8 @@ function carregarDashboard(objetoDashboard) {
                             </div>
                         </div>`;
   });
+
+  // Criando o gráfico
   const ctx = document.getElementById("graficoTipo");
   const tipos = [
     `${objetoDashboard.favoritosPorTipo[0].tipoHistoria}`,
@@ -137,9 +139,9 @@ function carregarDashboard(objetoDashboard) {
     `${objetoDashboard.favoritosPorTipo[2].tipoHistoria}`,
   ];
   const favoritos = [
-    objetoDashboard.favoritosPorTipo[0].qntAvaliacoes,
-    objetoDashboard.favoritosPorTipo[1].qntAvaliacoes,
-    objetoDashboard.favoritosPorTipo[2].qntAvaliacoes,
+    objetoDashboard.favoritosPorTipo[0].qntFavoritados,
+    objetoDashboard.favoritosPorTipo[1].qntFavoritados,
+    objetoDashboard.favoritosPorTipo[2].qntFavoritados,
   ];
   Chart.defaults.font.family = "Inter, sans-serif";
   Chart.defaults.color = "#9aa5b1";
@@ -193,7 +195,6 @@ function carregarDashboard(objetoDashboard) {
 
 function carregarTelaUsuarios(usuarios){
     let usuariosEncontrados = usuarios;
-
     usuariosEncontrados.forEach(function (usuario){
         listaUsuarios.innerHTML += `
         <div class="linhaItem">
@@ -208,7 +209,7 @@ function carregarTelaUsuarios(usuarios){
         </div>
         <div class="celula colEmail">${usuario.emailUsuario}</div>
         <div class="celula colDetalhes">
-        <a class="botaoDetalhes" href="#">Detalhes</a>
+        <span class="badgeTipo" >${usuario.dataHoraCriacao}</span>
         </div>
         </div>`
     })
@@ -219,7 +220,6 @@ function carregarTelasHistorias(historias){
     let historiasEncontradas = historias;
 
     historiasEncontradas.forEach(function (historia){
-        console.log(historia);
         listaHistorias.innerHTML += `
                         <div class="linhaItem">
                             <div class="celula colNome">
@@ -231,7 +231,7 @@ function carregarTelasHistorias(historias){
                             </div>
                             <div class="celula colNota">${historia.notaHistoria}</div>
                             <div class="celula colDetalhes">
-                                <a class="botaoDetalhes" href="#">Detalhes</a>
+                                <span class="badgeTipo"> ${historia.qntFavoritados}</span>
                             </div>
                         </div>`
     })
@@ -239,6 +239,7 @@ function carregarTelasHistorias(historias){
 
 function carregarTelaPersonagens(personagens){
     let personagensEncontrados = personagens;
+    console.log(personagens)
     personagensEncontrados.forEach(function (personagem){
         listaPersonagens.innerHTML += `                       
                             <div class="linhaItem">
@@ -248,7 +249,7 @@ function carregarTelaPersonagens(personagens){
                             </div>
                             <div class="celula colCategoria">${personagem.categoriaPersonagem}</div>
                             <div class="celula colDetalhes">
-                                <a class="botaoDetalhes" href="#">Detalhes</a>
+                                <span class="badgeTipo">${personagem.qntFavoritados}</span>
                             </div>
                         </div>`
     })

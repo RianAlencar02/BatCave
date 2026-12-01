@@ -9,11 +9,10 @@
     <link rel="stylesheet" href="./css/navBar.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <script src="./js/personagens.js"></script>
-
+    
     <link
-        href="https://fonts.googleapis.com/css2?family=Bangers&family=Inter:wght@400;600&family=Oswald:wght@300;400;700&display=swap"
-        rel="stylesheet">
+    href="https://fonts.googleapis.com/css2?family=Bangers&family=Inter:wght@400;600&family=Oswald:wght@300;400;700&display=swap"
+    rel="stylesheet">
 </head>
 
 <body>
@@ -35,50 +34,50 @@
             <div class="usuarioLogado" id="logado" style="display: none;">
                 <a href="./perfil.html" class="divNomeIcone"> <span class="nomeUsuario" id="nomeUsuario"> </span>
                     <img src="./assets/icon/iconUsuario.png" class="imgLogado" alt=""> </a>
+                </div>
+            </nav>
+            <script src="./js/navBar.js"></script>
+        </header>
+        <div class="containerPersonagens">
+            <div class="divTituloPersonagens">
+                <span class="tituloPersonagens">Aliados </span>
             </div>
-        </nav>
-        <script src="./js/navBar.js"></script>
-    </header>
-    <div class="containerPersonagens">
-        <div class="divTituloPersonagens">
-            <span class="tituloPersonagens">Aliados </span>
-        </div>
-        <div class="divResumo">
-            <span class="textoResumo">O Cavaleiro das Trevas, apesar de sua fama de vigilante solitário, construiu ao
-                longo dos anos uma verdadeira família de heróis, cada um trazendo habilidades e perspectivas novas para
-                a sua cruzada. Conheça aqui todos os aliados do homem-morcego!</span>
-        </div>
-        <div class="divListaPersonagens">
-            <div class="barraPesquisar">
-                <input class="inputPesquisar" type="text" placeholder="Pesquisar">
+            <div class="divResumo">
+                <span class="textoResumo">O Cavaleiro das Trevas, apesar de sua fama de vigilante solitário, construiu ao
+                    longo dos anos uma verdadeira família de heróis, cada um trazendo habilidades e perspectivas novas para
+                    a sua cruzada. Conheça aqui todos os aliados do homem-morcego!</span>
+                </div>
+                <div class="divListaPersonagens">
+                    <div class="barraPesquisar">
+                    </div>
+                    <div id="divParaCards" class="colunasCard">
+                        
+                    </div>
+                </div>
+                
             </div>
-            <div id="divParaCards" class="colunasCard">
-
-            </div>
-        </div>
-
-    </div>
             <div class="footer">
-            <div class="divImgFooter">
-                <img class="imgFooter" src="./assets/imgs/BatCaveLogoTemporario.png" alt="">    
+                <div class="divImgFooter">
+                    <img class="imgFooter" src="./assets/imgs/BatCaveLogoTemporario.png" alt="">    
+                </div>
+                <div class="divOpcoesFooter">
+                    <a class="linkFooter" href="./index.html">
+                        <span class="opcaoFooter">Home</span>
+                    </a>
+                    <a class="linkFooter" href="./historias.html">
+                        <span class="opcaoFooter">Histórias</span>
+                    </a>
+                    <a class="linkFooter" href="./personagens.html">
+                        <span class="opcaoFooter">Personagens</span>
+                    </a>
+                    <span class="fraseFooter">2026 - BatCave: Um projeto de Rian Alencar Souza</span>
+                </div>
+                <div class="direitosFooter">
+                    <span class="fraseFooter">Todos os direitos reservados a: </span>
+                    <img class="imgDireitosFooter" src="./assets/icon/DC_Comics_logo.png" alt="">
+                </div>
             </div>
-            <div class="divOpcoesFooter">
-                <a class="linkFooter" href="./index.html">
-                    <span class="opcaoFooter">Home</span>
-                </a>
-                <a class="linkFooter" href="./historias.html">
-                    <span class="opcaoFooter">Histórias</span>
-                </a>
-                <a class="linkFooter" href="./personagens.html">
-                    <span class="opcaoFooter">Personagens</span>
-                </a>
-                <span class="fraseFooter">2026 - BatCave: Um projeto de Rian Alencar Souza</span>
-            </div>
-            <div class="direitosFooter">
-                <span class="fraseFooter">Todos os direitos reservados a: </span>
-                <img class="imgDireitosFooter" src="./assets/icon/DC_Comics_logo.png" alt="">
-            </div>
-        </div>
+            <script src="./js/personagens.js"></script>
 </body>
 
 </html>

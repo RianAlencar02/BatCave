@@ -64,8 +64,8 @@ function top3MelhorAvaliadas(){
 }
 
 function favoritosPorTipo(){
-    let querySQL = `SELECT h.tipoHistoria, COUNT(a.fkHistoria) AS qntAvaliacoes FROM historia AS h
-    JOIN avaliacaoHistoria AS a ON a.fkHistoria = h.idHistoria
+    let querySQL = `SELECT h.tipoHistoria, COUNT(a.fkHistoria) AS qntFavoritados FROM historia AS h
+    JOIN historiasFavoritadas AS a ON a.fkHistoria = h.idHistoria
     GROUP BY h.tipoHistoria;`;
   return database.executar(querySQL);
 }
@@ -73,10 +73,13 @@ function favoritosPorTipo(){
 function selecionarTodasHistorias(){
   let querySQL = `SELECT h.*,  CASE
     WHEN ROUND(AVG(a.notaAvaliacao),1) > 0 THEN ROUND(AVG(a.notaAvaliacao),1)
-    ELSE 'Nenhuma avaliação'
-    END  AS notaHistoria FROM historia AS h
+    ELSE 0
+    END  AS notaHistoria,
+    IFNULL(COUNT(hf.fkHistoria), 0) AS qntFavoritados FROM historia AS h
+    LEFT JOIN historiasFavoritadas AS hf ON h.idHistoria = hf.fkHistoria
     LEFT JOIN avaliacaoHistoria AS a ON h.idHistoria = a.fkHistoria
-    GROUP BY h.idHistoria,h.tituloHistoria,h.bannerHistoria`;
+    GROUP BY h.idHistoria,h.tituloHistoria,h.bannerHistoria
+    ORDER BY notaHistoria DESC, qntFavoritados DESC`;
   return database.executar(querySQL);
 }
 

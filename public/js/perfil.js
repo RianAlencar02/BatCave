@@ -46,6 +46,7 @@ function carregarTelaPerfil() {
     ),
   ])
     .then(function (informacoesPerfilUsuario) {
+      console.log(informacoesPerfilUsuario);
       let infoPerfil = informacoesPerfilUsuario[0];
       let personagensFavoritados = informacoesPerfilUsuario[1];
       let historiasFavoritadas = informacoesPerfilUsuario[2];
@@ -82,6 +83,8 @@ function mostrarInformacoesUsuario(
     infoPerfil[0].qntHistoriasAvaliadas;
   document.getElementById("metricaTentativas").textContent =
     infoPerfil[0].qntQuizesConcluidos;
+  document.getElementById("qntAcertos").textContent = infoPerfil[0].acertosTotais;
+  document.getElementById("porcentagemAcerto").textContent = `${Math.round(infoPerfil[0].porcentagemAcerto)}%`;
   qntFavoritados.innerHTML = `Favoritos (${personagensFavoritados.length + historiasFavoritadas.length})`;
   qntAvaliados.innerHTML = `Histórias avaliadas (${avaliacoesHistoria.length})`;
   qntQuizes.innerHTML = `${tentativasUsuario.length}`;

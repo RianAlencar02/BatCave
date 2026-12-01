@@ -8,6 +8,7 @@ function buscarPersonagensBatman() {
 }
 
 function buscarPersonagensAliados() {
+  
   let querySQL = `SELECT * FROM personagem WHERE nomePersonagem NOT LIKE "%Batman%" AND (categoriaPersonagem = "Herói" OR categoriaPersonagem = "Anti-Herói");`;
   console.log(`Buscando personagens Aliados (herói ou anti-herois): \n`, querySQL);
   return database.executar(querySQL);
@@ -41,7 +42,10 @@ function personagensMaisFavoritados(){
 }
 
 function selecionarTodosPersonagens(){
-      let querySQL = `SELECT * FROM personagem`;
+      let querySQL = `SELECT p.*, COUNT(pf.fkPersonagem) AS qntFavoritados FROM personagem AS p
+      LEFT JOIN personagensFavoritados AS pf ON pf.fkPersonagem = p.idPersonagem
+      GROUP BY p.idPersonagem
+      ORDER BY qntFavoritados DESC`;
     return database.executar(querySQL);
 }
 module.exports = {

@@ -55,7 +55,7 @@
             <div class="cardDadosPessoais">
                 <div class="cabecalhoCard">
                     <span class="tituloCard">Dados pessoais</span>
-                    <a class="botaoEditarPerfil" href="#">Editar perfil</a>
+                    <!-- <a class="botaoEditarPerfil" href="#">Editar perfil</a> -->
                 </div>
                 <div class="gridDados">
                     <div class="campoDado">
@@ -93,14 +93,7 @@
         <section id="perfilFavoritados" class="abaPerfil">
             <div class="cabecalhoSecao">
                 <span class="tituloSecao">Meus favoritos</span>
-                <div class="filtroFavoritos">
-                    <span class="rotuloFiltro">Filtrar por:</span>
-                    <select class="selectFiltro">
-                        <option>Todos</option>
-                        <option>Histórias</option>
-                        <option>Personagens</option>
-                    </select>
-                </div>
+
             </div>
 
             <div id="listaFavoritos" class="listaPerfis">
@@ -130,7 +123,6 @@
         <section id="perfilQuizConcluido" class="abaPerfil">
             <div class="cabecalhoSecao">
                 <span class="tituloSecao">Meus quizzes concluídos</span>
-                <span class="contadorSecao">3 quizzes concluídos</span>
             </div>
 
             <div class="bannerQuizzes">
@@ -139,11 +131,11 @@
                     <span class="descricaoBanner">Quizzes concluídos</span>
                 </div>
                 <div class="metricaBanner">
-                    <span class="numeroBanner">27 de 30</span>
+                    <span id="qntAcertos" class="numeroBanner">27 de 30</span>
                     <span class="descricaoBanner">Acertos no total</span>
                 </div>
                 <div class="metricaBanner">
-                    <span class="numeroBanner">90%</span>
+                    <span id="porcentagemAcerto" class="numeroBanner">90%</span>
                     <span class="descricaoBanner">Aproveitamento geral</span>
                 </div>
             </div>
