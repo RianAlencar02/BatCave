@@ -9,7 +9,7 @@ function buscarPersonagensBatman() {
 
 function buscarPersonagensAliados() {
   
-  let querySQL = `SELECT * FROM personagem WHERE nomePersonagem NOT LIKE "%Batman%" AND (categoriaPersonagem = "Herói" OR categoriaPersonagem = "Anti-Herói");`;
+  let querySQL = `SELECT * FROM personagem WHERE nomePersonagem NOT LIKE "%Batman%" AND (categoriaPersonagem = "Herói" OR categoriaPersonagem = "Anti-Herói" OR categoriaPersonagem = "Aliado");`;
   console.log(`Buscando personagens Aliados (herói ou anti-herois): \n`, querySQL);
   return database.executar(querySQL);
 }
